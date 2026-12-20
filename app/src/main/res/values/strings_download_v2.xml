@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notifications -->
+    <string name="notif_channel_downloads">Downloads</string>
+    <string name="notif_channel_downloads_done">Download results</string>
+    <string name="notif_downloading_one">Downloading</string>
+    <string name="notif_downloading_many">Downloading %1$d files</string>
+    <string name="notif_download_done_title">Download complete</string>
+    <string name="notif_download_failed_title">Download failed</string>
+    <string name="notif_retry">Retry</string>
+    <string name="notif_open_downloads">Open</string>
+
+    <!-- Why a download failed -->
+    <string name="fail_network">No internet connection</string>
+    <string name="fail_storage">Not enough storage on the phone</string>
+    <string name="fail_unavailable">The video is no longer available</string>
+    <string name="fail_unknown">Something went wrong</string>
+    <string name="download_retry">Retry</string>
+    <string name="download_retry_open_video">Open the video and start the download again</string>
+
+    <!-- Download picker -->
+    <string name="dl_quality_low">Low</string>
+    <string name="dl_quality_medium">Medium</string>
+    <string name="dl_quality_high">High</string>
+    <string name="dl_audio_title">Audio</string>
+    <string name="dl_video_title">Video</string>
+    <string name="dl_size_approx">~%1$s</string>
+
+    <!-- Duplicate / storage warnings -->
+    <string name="dl_duplicate_title">Already downloaded</string>
+    <string name="dl_duplicate_msg">This quality is already on your phone. Download it again?</string>
+    <string name="dl_duplicate_again">Download again</string>
+    <string name="dl_storage_warning">Low storage: about %1$s free, this file needs %2$s</string>
+
+    <!-- "Download started" popup -->
+    <string name="dl_started_title">Download started</string>
+    <string name="dl_started_sub">You can follow it in Downloads</string>
+    <string name="dl_started_view">View</string>
+    <string name="dl_started_not_now">Not now</string>
+
+    <!-- Downloads list -->
+    <string name="dl_speed_label">%1$s</string>
+    <string name="dl_percent_label">%1$d%%</string>
+    <string name="folder_move_short">Move to folder</string>
+
+    <!-- Share from other apps -->
+    <string name="share_no_link">No video link found in what was shared</string>
+    <string name="share_loading">Opening in PlayTube…</string>
+    <string name="share_failed">Couldn\'t open this link. Check your internet and try again.</string>
+
+    <!-- Where downloads are saved -->
+    <string name="settings_save_to_phone">Save downloads to Download/Play-Tube (phone storage)</string>
+    <string name="save_where_title">Where should downloads be kept?</string>
+    <string name="save_where_msg">By default downloads stay inside PlayTube and are removed if you uninstall the app. You can also keep a copy in your phone\'s Music / Movies folder, where it shows up in your gallery and music apps and stays after uninstalling.</string>
+    <string name="save_where_app">Inside PlayTube only</string>
+    <string name="save_where_phone">Also save to phone storage</string>
+
+    <string name="dev_made_with_love">Thank you for using PlayTube 💜</string>
+    <string name="dl_allfiles_title">Save straight to Download/Play-Tube</string>
+    <string name="dl_allfiles_msg">Allow \"All files access\" so downloads are written directly into Download/Play-Tube, like other downloaders. Without it, files are saved in the app folder first and moved afterwards.</string>
+    <string name="dl_allfiles_allow">Allow</string>
+    <string name="dl_allfiles_skip">Not now</string>
+    <string name="dl_allfiles_back">Turn on the switch, then press back and tap Download again.</string>
+    <string name="dl_folder_title">Download folder</string>
+    <string name="dl_folder_default">Default (Download/Play-Tube)</string>
+    <string name="dl_folder_pick">Choose another folder…</string>
+    <string name="dl_folder_bad">Could not use that folder. Pick one on phone storage or SD card.</string>
+    <string name="dl_folder_needs_perm">Allow \"All files access\" first, then open this setting again.</string>
+    <string name="settings_spin_sound">Disc spin sound</string>
+    <string name="np_up_next_short">Up next</string>
+    <string name="step_back_desc">Skip back</string>
+    <string name="step_forward_desc">Skip forward</string>
+    <string name="lock_controls">Lock controls</string>
+    <string name="unlock_controls">Unlock controls</string>
+    <string name="controls_locked_toast">Controls locked</string>
+    <string name="intro_start_wait">Get started (%1$d)</string>
+    <string name="save_loc_title">Where should downloads go?</string>
+    <string name="save_loc_sub">Pick one. You can change it any time in Settings.</string>
+    <string name="save_loc_files">File manager</string>
+    <string name="save_loc_files_desc">Saved in Download/Play-Tube. Easy to find, copy and share.</string>
+    <string name="save_loc_gallery">Gallery &amp; music apps</string>
+    <string name="save_loc_gallery_desc">Videos show up in Gallery, songs in your music player.</string>
+    <string name="save_loc_app">Inside the app only</string>
+    <string name="save_loc_app_desc">Private. Only PlayTube can open them, and they go away if you uninstall.</string>
+    <string name="save_loc_note_new">File manager needs the \"All files access\" permission. We will open that setting for you: just turn the switch on and come back.</string>
+    <string name="save_loc_note_old">File manager and Gallery need the storage permission on this phone. We will ask for it next.</string>
+    <string name="save_loc_continue">Continue</string>
+    <string name="save_loc_turn_on">Turn on the switch for PlayTube, then press back.</string>
+    <string name="save_loc_perm_denied">Permission not given: downloads will be kept inside the app for now.</string>
+    <string name="settings_save_location">Save location</string>
+    <string name="save_loc_mode_files">File manager</string>
+    <string name="save_loc_mode_gallery">Gallery &amp; music apps</string>
+    <string name="save_loc_mode_app">Inside the app</string>
+    <string name="save_loc_pick_first">Choose where to save first, then tap Download again.</string>
+    <string name="save_loc_recommended">Recommended</string>
+    <string name="save_loc_later">You can change this any time in Settings</string>
+    <string name="save_loc_note_app">No permission needed. Files stay private inside PlayTube.</string>
+    <string name="save_loc_dlg_title">One last step</string>
+    <string name="save_loc_dlg_msg">Turn on the switch for PlayTube on the next screen, then come back. We will continue automatically.</string>
+    <string name="save_loc_dlg_open">Open settings</string>
+    <string name="save_loc_dlg_later">Not now</string>
+    <string name="save_loc_denied_title">Access not turned on</string>
+    <string name="save_loc_denied_msg">PlayTube will save with the standard Android method for now. You can turn it on later from Settings, Save location.</string>
+    <string name="save_loc_got_it">Got it</string>
+    <string name="save_loc_all_set">All set</string>
+    <string name="dl_pick_title">Choose where to save</string>
+    <string name="dl_pick_msg">Pick a save location first, then tap Download again.</string>
+    <string name="dl_pick_go">Choose now</string>
+    <string name="dl_pick_later">Not now</string>
+    <string name="dl_duplicate_cancel">Cancel</string>
+    <string name="dl_folder_cancel">Cancel</string>
+    <string name="dl_folder_perm_title">Allow file access</string>
+    <string name="dl_folder_perm_open">Open settings</string>
+    <string name="dl_folder_default_sub">Download/Play-Tube</string>
+    <string name="dl_folder_pick_sub">Phone storage or SD card</string>
+    <string name="dl_video_hd_title">More qualities (video and sound joined)</string>
+    <string name="dl_merge_failed">Could not join this HD video. Try another quality.</string>
+    <string name="dl_merge_no_space">Not enough free storage to join this HD video. Free some space and open Downloads again.</string>
+    <string name="dl_merging">Joining…</string>
+    <string name="dl_merging_detail">Joining picture and sound into one file…</string>
+    <string name="dl_retry_auto">Internet is back – resuming your download</string>
+    <string name="dl_storage_title">Download storage</string>
+    <string name="dl_storage_row">Storage &amp; clean-up</string>
+    <string name="dl_storage_summary">%1$s used by %2$d downloads</string>
+    <string name="dl_storage_clear_old">Delete older than 30 days</string>
+    <string name="dl_storage_clear_all">Delete all downloads</string>
+    <string name="dl_storage_confirm_all">Every downloaded video and song will be deleted from this phone. This cannot be undone.</string>
+    <string name="dl_storage_confirm_old">Downloads older than 30 days will be deleted.</string>
+    <string name="dl_storage_done">Deleted %1$d downloads</string>
+    <string name="dl_storage_none">Nothing to delete</string>
+</resources>
