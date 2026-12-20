@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: the thumbnail cache and saved covers are big and
+     can be fetched again, so keep them out of Google Drive auto-backup (its
+     25 MB limit would otherwise make the whole backup fail). -->
+<full-backup-content>
+    <exclude domain="file" path="thumb_cache/" />
+    <exclude domain="file" path="covers/" />
+</full-backup-content>

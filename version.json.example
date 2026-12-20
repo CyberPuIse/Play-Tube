@@ -1,8 +1,0 @@
-{
-  "versionCode": 21,
-  "versionName": "1.6.1",
-  "apkUrl": "https://dry-paper-a39c.nixecs1.workers.dev/PlayTube-1.6.1.apk",
-  "changelog": "• Downloads: smoother list, simpler quality choices (Low / Medium / High, 144p–1080p), real file size\n• New \"Download started\" popup, notifications with progress and Retry\n• Downloads keep running while the phone sleeps\n• Plays downloaded videos/songs one after another\n• Music player: spinning CD, shuffle and repeat\n• Fixes",
-  "force": true,
-  "sha256": ""
-}
