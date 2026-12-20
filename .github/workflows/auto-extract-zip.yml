@@ -11,6 +11,7 @@ on:
       - '**.ziP'
       - '**.zIp'
       - '**.ZiP'
+      - '.github/workflows/auto-extract-zip.yml'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
-      - name: Find, validate and extract ZIP archives
+      - name: Retry, validate and extract ZIP archives
         shell: bash
         run: |
           python3 <<'PY'
@@ -37,55 +38,61 @@ jobs:
           from zipfile import ZipFile, BadZipFile
           import shutil
           import tempfile
+          import time
 
           root = Path.cwd().resolve()
-          archives = sorted(
-              p for p in root.rglob("*")
-              if p.is_file()
-              and p.suffix.lower() == ".zip"
-              and ".git" not in p.relative_to(root).parts
-              and p.relative_to(root).parts[:2] != (".github", "workflows")
-          )
+          archives = []
 
-          print("Checked out commit:", "${{ github.sha }}")
-          print("ZIP files found:", len(archives))
+          # Retry for up to 10 minutes if the ZIP is temporarily unavailable
+          # or has not finished appearing in the checked-out workspace.
+          for attempt in range(1, 61):
+              archives = sorted(
+                  p for p in root.rglob("*")
+                  if p.is_file()
+                  and p.suffix.lower() == ".zip"
+                  and ".git" not in p.relative_to(root).parts
+                  and p.relative_to(root).parts[:2] != (".github", "workflows")
+              )
+
+              print(f"Attempt {attempt}/60 - ZIP files found: {len(archives)}")
+
+              if archives:
+                  try:
+                      for archive in archives:
+                          with ZipFile(archive) as zf:
+                              bad_member = zf.testzip()
+                              if bad_member:
+                                  raise RuntimeError(
+                                      f"Corrupt member in {archive.name}: {bad_member}"
+                                  )
+                      break
+                  except (BadZipFile, RuntimeError) as exc:
+                      print(f"ZIP is not ready/valid yet: {exc}")
+
+              if attempt < 60:
+                  time.sleep(10)
+          else:
+              raise SystemExit(
+                  "Could not find a valid ZIP archive after 10 minutes. "
+                  "Upload and commit the ZIP, then rerun the workflow."
+              )
+
+          print("Valid ZIP archives:")
           for archive in archives:
               print(" -", archive.relative_to(root))
 
-          if not archives:
-              visible = [
-                  str(p.relative_to(root))
-                  for p in root.rglob("*")
-                  if p.is_file() and ".git" not in p.relative_to(root).parts
-              ]
-              print("Repository files available to the runner:")
-              for name in visible[:200]:
-                  print(" -", name)
-              raise SystemExit(
-                  "No ZIP archive found in the checked-out commit. "
-                  "Make sure the ZIP is committed and its extension is .zip."
-              )
-
-          for archive in archives:
-              try:
-                  with ZipFile(archive) as zf:
-                      bad_member = zf.testzip()
-                      if bad_member:
-                          raise RuntimeError(
-                              f"Corrupt member in {archive.name}: {bad_member}"
-                          )
-              except BadZipFile as exc:
-                  raise RuntimeError(f"Invalid ZIP archive: {archive.name}") from exc
-
+          # Save ZIP files outside the repository before replacing its contents.
           with tempfile.TemporaryDirectory() as temp_dir:
               temp = Path(temp_dir)
               saved_archives = []
 
               for index, archive in enumerate(archives):
-                  saved = temp / f"{index}_{archive.name}"
+                  relative_path = archive.relative_to(root)
+                  saved = temp / f"archive_{index}.zip"
                   shutil.copy2(archive, saved)
-                  saved_archives.append(saved)
+                  saved_archives.append((saved, relative_path))
 
+              # Remove project files but keep Git metadata and this workflow.
               for item in root.iterdir():
                   if item.name in {".git", ".github"}:
                       continue
@@ -102,9 +109,10 @@ jobs:
               (github_dir / "workflows").mkdir(parents=True, exist_ok=True)
 
               extracted_files = 0
-              for archive in saved_archives:
-                  print(f"Extracting {archive.name}")
-                  with ZipFile(archive) as zf:
+
+              for saved_archive, original_path in saved_archives:
+                  print(f"Extracting {original_path}")
+                  with ZipFile(saved_archive) as zf:
                       for member in zf.infolist():
                           name = member.filename.replace("\\", "/")
                           path = PurePosixPath(name)
@@ -130,22 +138,28 @@ jobs:
                               shutil.copyfileobj(source, output)
                           extracted_files += 1
 
-              print("Files extracted:", extracted_files)
               if extracted_files == 0:
                   raise RuntimeError("ZIP archive contained no extractable files.")
 
-          print("ZIP extraction completed successfully.")
-          PY
+              # Restore the original uploaded ZIP files so they remain in the repo.
+              for saved_archive, original_path in saved_archives:
+                  destination = root / original_path
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(saved_archive, destination)
+                  print(f"Kept uploaded ZIP: {original_path}")
 
-      - name: Commit and push replacement files
+          print(f"Extraction completed successfully: {extracted_files} files.")
+
+      - name: Commit and push extracted files
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          # Force-add files from the uploaded ZIP, including files matched by .gitignore.
+          git add -A -f
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Replace repository with uploaded ZIP contents"
+          git commit -m "Extract uploaded ZIP contents"
           git push origin "HEAD:${GITHUB_REF_NAME}"
