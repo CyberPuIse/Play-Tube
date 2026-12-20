@@ -42,7 +42,23 @@ jobs:
           import time
 
           root = Path.cwd().resolve()
-          archives = []
+          archives = sorted(
+              p for p in root.rglob("*")
+              if p.is_file()
+              and p.suffix.lower() == ".zip"
+              and ".git" not in p.relative_to(root).parts
+              and p.relative_to(root).parts[:2] != (".github", "workflows")
+          )
+
+          # When no ZIP remains, perform the requested folder cleanup.
+          if not archives:
+              folder = root / "PlayTube"
+              if folder.exists():
+                  shutil.rmtree(folder)
+                  print("Removed folder: PlayTube")
+              else:
+                  print("Folder PlayTube is already absent.")
+              raise SystemExit(0)
 
           # Retry for up to 10 minutes if the ZIP is temporarily unavailable
           # or has not finished appearing in the checked-out workspace.
