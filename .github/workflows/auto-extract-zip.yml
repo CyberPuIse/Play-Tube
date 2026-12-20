@@ -66,7 +66,6 @@ jobs:
                   "Make sure the ZIP is committed and its extension is .zip."
               )
 
-          # Validate every archive before changing repository files.
           for archive in archives:
               try:
                   with ZipFile(archive) as zf:
@@ -87,7 +86,6 @@ jobs:
                   shutil.copy2(archive, saved)
                   saved_archives.append(saved)
 
-              # Preserve Git metadata and workflow files; remove old project files.
               for item in root.iterdir():
                   if item.name in {".git", ".github"}:
                       continue
@@ -103,7 +101,7 @@ jobs:
                           shutil.rmtree(item) if item.is_dir() else item.unlink()
               (github_dir / "workflows").mkdir(parents=True, exist_ok=True)
 
-              # Extract every ZIP into the repository root.
+              extracted_files = 0
               for archive in saved_archives:
                   print(f"Extracting {archive.name}")
                   with ZipFile(archive) as zf:
@@ -130,18 +128,24 @@ jobs:
                           target.parent.mkdir(parents=True, exist_ok=True)
                           with zf.open(member) as source, open(target, "wb") as output:
                               shutil.copyfileobj(source, output)
+                          extracted_files += 1
+
+              print("Files extracted:", extracted_files)
+              if extracted_files == 0:
+                  raise RuntimeError("ZIP archive contained no extractable files.")
 
           print("ZIP extraction completed successfully.")
           PY
 
-      - name: Commit replacement files
+      - name: Commit and push replacement files
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Replace repository with uploaded ZIP contents"
-            git push
+            exit 0
           fi
+          git commit -m "Replace repository with uploaded ZIP contents"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
