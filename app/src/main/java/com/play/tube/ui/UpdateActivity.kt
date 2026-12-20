@@ -69,9 +69,7 @@ class UpdateActivity : AppCompatActivity() {
         binding.updateTitle.setText(
             if (info.force) R.string.update_required_title else R.string.update_optional_title
         )
-        binding.updateVersion.text = getString(
-            R.string.update_version_fmt, BuildConfig.VERSION_NAME, info.versionName
-        )
+        binding.updateVersion.text = versionChipText(BuildConfig.VERSION_NAME, info.versionName)
         // Changelog lines become "✦ item" bullets.
         binding.updateNotes.text = info.changelog.ifBlank { info.versionName }.lines()
             .map { it.trim().trimStart('-', '•', '*', ' ') }.filter { it.isNotEmpty() }
@@ -100,10 +98,33 @@ class UpdateActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * "1.10.4  ›  1.10.5" with a drawn arrow. The text arrow (→) is missing in
+     * some phones' bold fonts and showed up as a broken glyph, so it is an image.
+     */
+    private fun versionChipText(from: String, to: String): CharSequence {
+        val size = (18 * resources.displayMetrics.density).toInt()
+        val arrow = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_chevron_right)
+            ?.mutate()?.apply {
+                setTint(0xFF2ECC71.toInt())
+                setBounds(0, 0, size, size)
+            } ?: return getString(R.string.update_version_fmt, from, to)
+        return android.text.SpannableStringBuilder().apply {
+            append(from).append("  ")
+            val at = length
+            append(" ")
+            setSpan(
+                android.text.style.ImageSpan(arrow, android.text.style.ImageSpan.ALIGN_BOTTOM),
+                at, at + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            append("  ").append(to)
+        }
+    }
+
     /** Glass card rises in, the logo floats gently above it. */
     private fun playEntrance() {
         if (!com.play.tube.util.AppPrefs.animations) return
-        val card = binding.updateGlass
+        val card = binding.updateStack
         card.alpha = 0f
         card.translationY = 60f * resources.displayMetrics.density
         card.animate().alpha(1f).translationY(0f).setDuration(600)

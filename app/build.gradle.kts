@@ -16,8 +16,8 @@ android {
         applicationId = "com.play.tube"
         minSdk = 24
         targetSdk = 34
-        versionCode = 56
-        versionName = "1.10.5"
+        versionCode = 57
+        versionName = "1.10.6"
 
         // FFmpegKit (joins HD video + audio): real phones are arm64; x86_64 (emulators) is dropped to save size.
         ndk { abiFilters += listOf("arm64-v8a") }

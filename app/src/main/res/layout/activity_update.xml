@@ -13,38 +13,31 @@
         android:paddingStart="24dp"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:paddingTop="52dp"
+        android:paddingTop="42dp"
         android:paddingEnd="24dp"
         android:paddingBottom="28dp">
 
-        <!-- Glass card; the logo floats over its top edge -->
+        <!-- Card + logo stack. The logo overlaps the card's top edge. -->
+        <FrameLayout
+            android:id="@+id/updateStack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
         <LinearLayout
             android:id="@+id/updateGlass"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="52dp"
+            android:layout_marginTop="62dp"
             android:background="@drawable/bg_glass_card"
-            android:clipChildren="false"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingStart="20dp"
+            android:paddingTop="62dp"
             android:paddingEnd="20dp"
             android:paddingBottom="22dp">
 
-        <FrameLayout
-            android:layout_width="124dp"
-            android:layout_height="124dp"
-            android:layout_marginTop="-62dp"
-            android:background="@drawable/bg_splash_glow">
-
-            <ImageView
-                android:id="@+id/updateLogo"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_playtube_logo" />
-        </FrameLayout>
 
         <TextView
             android:id="@+id/updateTitle"
@@ -167,6 +160,25 @@
                 android:textSize="13sp" />
         </LinearLayout>
         </LinearLayout>
+
+            <!-- Logo: a sibling drawn on top of the card (no negative margin, so
+                 nothing is ever clipped by the card or by the scroll view) -->
+            <FrameLayout
+                android:id="@+id/updateLogoBox"
+                android:layout_width="124dp"
+                android:layout_height="124dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/bg_splash_glow">
+
+                <ImageView
+                    android:id="@+id/updateLogo"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_playtube_logo" />
+            </FrameLayout>
+        </FrameLayout>
 
         <TextView
             android:id="@+id/updateError"
